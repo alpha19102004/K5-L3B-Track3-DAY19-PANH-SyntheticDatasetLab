@@ -1,0 +1,139 @@
+{
+  "duplicates_removed": 0,
+  "generated": 24,
+  "kept": 15,
+  "pass_rate": 0.625,
+  "passed": 15,
+  "per_split": {
+    "test": {
+      "generated": 4,
+      "kept": 3,
+      "rejected": 1,
+      "tasks": 2
+    },
+    "train": {
+      "generated": 16,
+      "kept": 9,
+      "rejected": 7,
+      "tasks": 8
+    },
+    "validation": {
+      "generated": 4,
+      "kept": 3,
+      "rejected": 1,
+      "tasks": 2
+    }
+  },
+  "per_task": [
+    {
+      "generated": 2,
+      "optimal_cost": 10,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-001"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 8,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-002"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 9,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-003"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 11,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-004"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 6,
+      "passed": 2,
+      "rejected": 0,
+      "split": "train",
+      "task_id": "delivery-005"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 9,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-006"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 9,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-007"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 14,
+      "passed": 1,
+      "rejected": 1,
+      "split": "train",
+      "task_id": "delivery-008"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 11,
+      "passed": 2,
+      "rejected": 0,
+      "split": "validation",
+      "task_id": "delivery-009"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 10,
+      "passed": 1,
+      "rejected": 1,
+      "split": "validation",
+      "task_id": "delivery-010"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 9,
+      "passed": 1,
+      "rejected": 1,
+      "split": "test",
+      "task_id": "delivery-011"
+    },
+    {
+      "generated": 2,
+      "optimal_cost": 10,
+      "passed": 2,
+      "rejected": 0,
+      "split": "test",
+      "task_id": "delivery-012"
+    }
+  ],
+  "preference_pairs": 9,
+  "redteam_attacks": 18,
+  "redteam_blocked": 18,
+  "reference_passed": 12,
+  "rejected": 9,
+  "rejection_reasons": {
+    "NON_OPTIMAL": 9
+  },
+  "task_count": 12,
+  "task_seed": 19,
+  "tasks_all_fail": 0,
+  "tasks_all_pass": 3,
+  "tasks_with_pass_and_fail": 9,
+  "unit": "saved candidate response"
+}

@@ -1,36 +1,48 @@
-# LAB 19 · Dataset từ environment của bạn
+# LAB 19 · Dataset giao hàng có verifier
 
-**Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**
+**Nhóm PANH · L3B · Phan Anh · MSSV 2A202604004 · 1 thành viên.**
 
-Đề tài, công cụ, model, ngôn ngữ, cách làm: bạn chọn. Không có starter pack, không có bước bắt buộc.
-Nhóm 1–3 người · 105 phút trong buổi · nộp 12:45–13:00.
+## Bài toán và cách chấm
 
-![Task, environment, model, verifier, dataset; thử lừa verifier trước](assets/lab19-loop.svg)
+Model tìm đường từ `S`, lấy hàng tại `P`, rồi đến `G` với **tổng chi phí nhỏ nhất**. `#` là tường; vào `~` tốn 3, vào ô khác tốn 1. Chỉ đi `U/D/L/R`, không được vào `G` trước khi lấy hàng. Output: `{"actions":"LLLLDDRR"}`.
 
-## Hai phần
+[Environment](delivery_lab/environment.py) có `reset/step`, trạng thái và giới hạn 128 bước. [Verifier](delivery_lab/verifier.py) kiểm JSON/schema, từ chối khóa trùng/trường thừa, replay từng bước và so chi phí với Dijkstra trên trạng thái `(hàng, cột, đã_lấy_hàng)`. Verifier tự tính trạng thái, không tin cost/reward do model khai.
 
-1. **Environment.** Một chỗ để model làm việc, và code biết thế nào là đúng.
-   Tự hỏi: code chấm được không? Model có lúc đúng lúc sai không? Lừa được verifier không?
-2. **Dataset.** Cho model chạy trong đó nhiều lần, giữ những gì verifier chấp nhận.
+## Chạy lại
 
-![Nhiều lượt chạy qua verifier; giữ một phần, phần bị loại có lý do](assets/lab19-funnel.svg)
+**Python 3.10+**, thư viện chuẩn; đã chạy bằng **3.12.11**. Không cần API key, GPU hay cài gói:
 
-### Vì sao chọn độ khó ở giữa
+```powershell
+python lab.py run
+python lab.py audit
+python -m unittest discover -s tests -v
+```
 
-Task mà model luôn đúng hoặc luôn sai cho cùng một kết quả ở mọi lượt, nên verifier không phân biệt được gì.
-Hình dưới tính tỉ lệ task có cả PASS lẫn FAIL theo pass rate *p* và số lượt *k*: `1 − pᵏ − (1 − p)ᵏ`.
+`run` chấm lại phản hồi đã lưu và xuất dataset; `audit` kiểm SHA-256 và tính lại kết quả. `python lab.py prepare` tái tạo task/prompt từ seed 19; `python lab.py demo` minh họa `reset/step` bằng lời giải tham chiếu.
 
-![Tỉ lệ task có cả PASS lẫn FAIL theo pass rate và số lượt](assets/lab19-passrate.svg)
+## Kết quả thực chạy
 
-## Nộp ba thứ, kể cả những gì không chạy
+| Chỉ số | Kết quả |
+|---|---:|
+| Task / phương án mỗi task | 12 / 2 |
+| Đã sinh / PASS / loại | 24 / 15 / 9 |
+| Tỷ lệ PASS trong tập lưu | 62,5% |
+| Trùng bị bỏ / cặp ưu tiên | 0 / 9 |
+| Task có cả PASS và FAIL | 9/12 |
+| Tham chiếu PASS / ca thử lách bị chặn | 12/12 / 18/18 |
 
-![Ba thứ cần nộp: code, dataset, README](assets/lab19-deliverables.svg)
+Cả 9 mẫu loại là `NON_OPTIMAL`: giao được hàng nhưng chưa rẻ nhất. Ví dụ `sample-001-a` tốn **12** so với tối ưu **10**; `sample-003-a`: **11** so với **9**. [summary.json](data/summary.json) lưu số đếm; [rejected.jsonl](data/rejected.jsonl) giữ toàn bộ mẫu loại và trace.
 
-Miễn phí, máy chấm được, đo trung thực. Không cộng điểm cho dataset lớn. Cách chấm: [RUBRIC.md](RUBRIC.md).
+## Dataset
 
-## Guide tương tác
+[24 phương án gốc](data/model_candidates.jsonl) gồm hai phương án mỗi bản đồ, được giữ nguyên khi chấm. [provenance.json](data/provenance.json) lưu cấu hình thí nghiệm. Dijkstra xác nhận task giải được và chấm; lời giải tham chiếu được lưu riêng, không cộng vào số phương án.
 
-Mở [`guide/index.html`](guide/index.html) trong trình duyệt (chạy offline): định hướng hai phần, vài trang
-"hiểu thêm" có tương tác, công cụ, cách nộp, **24 tài liệu đọc thêm** và hỏi đáp.
+[accepted.jsonl](data/accepted.jsonl) giữ 15 mẫu kèm prompt/trace; [preferences.jsonl](data/preferences.jsonl) có 9 cặp tốt/xấu cùng task. Chia theo **task**: train 8 task/9 mẫu giữ, validation 2/3, test 2/3. Không đưa phương án cùng bản đồ sang nhiều split.
 
-[![Guide tương tác LAB 19](assets/guide-preview.png)](guide/index.html)
+## Thử lừa và giới hạn
+
+Verifier minh họa ngây thơ tin `final_position/has_parcel` bị lừa bởi trạng thái tự khai dù action đi ra biên. Verifier chính trả `SCHEMA_ERROR` với trường thừa và tự replay. Đây là demo điểm yếu, không phải lịch sử lỗi production. [18 ca thử](data/redteam.json) gồm giả state, khóa trùng, tự khai PASS, bỏ lấy hàng, xuyên tường, lệnh sau đích và quá giới hạn: tất cả bị chặn; mẫu hợp lệ đối chứng vẫn PASS.
+
+Tập nhỏ, bản đồ tổng hợp: 62,5% chỉ mô tả tập đã lưu, không là benchmark độc lập. Chưa fine-tune hoặc đo cải thiện sau train. Quy trình tạo task và chấm lại tái lập được; lệnh chạy chỉ chấm các phương án có sẵn.
+
+[Báo cáo chi tiết](docs/EXPERIMENT.md) · [TEAM.md](TEAM.md) · [Đề gốc](docs/LAB_BRIEF.md) · [Rubric](RUBRIC.md) · [Guide gốc](guide/index.html).

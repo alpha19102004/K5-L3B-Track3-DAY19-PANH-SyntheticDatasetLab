@@ -1,0 +1,13 @@
+{
+  "author": "Phan Anh",
+  "student_id": "2A202604004",
+  "class": "L3B",
+  "task_seed": 19,
+  "task_count": 12,
+  "candidate_count": 24,
+  "candidates_per_task": 2,
+  "evaluation_mode": "Regrade two saved candidate responses per task without modifying their raw contents.",
+  "reproducibility": "Seeded task generation and regrading of saved responses are deterministic.",
+  "redteam_policy": "Adversarial fixtures are stored separately and excluded from candidate counts and training data.",
+  "reference_policy": "Dijkstra checks solvability, grades cost and produces separate reference artifacts excluded from candidate counts."
+}

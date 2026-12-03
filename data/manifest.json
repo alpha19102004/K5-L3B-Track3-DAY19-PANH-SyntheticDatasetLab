@@ -1,0 +1,22 @@
+{
+  "algorithm": "SHA-256",
+  "inputs": {
+    "model_candidates.jsonl": "6ea98598fda5833f214a1c91cab297269a4e754e1f639685d79a7a73c8b2688b",
+    "prompts.jsonl": "e333b8b921334a1e92456a2d5fb21b33df25cf4a76fb1461f590e13f56543bcb",
+    "provenance.json": "a056d9a5ed8e3b864fd93be9db67d775a5dfc51764e39dd4c40f12b0aa273a97",
+    "tasks.jsonl": "b7c85431855a6914124d4e7ab1cdc98e364a3d491af4a70545d40a649afa24c8"
+  },
+  "outputs": {
+    "accepted.jsonl": "3a98cada48e4cc42daf0fd8a899ebf3bba9ff14d5c656d952202c4b17e1cb3da",
+    "graded.jsonl": "8977d4a285767d0b47c691c9e07a424c789162e2bc3d08c878d6b5478e4afccc",
+    "preferences.jsonl": "2d479e044d684cfbd1f8a0ff0caede4f16623cf654eed8f4b4b2921c1e41cf25",
+    "redteam.json": "30ab51ae818587383671436ff7422127f8b3ee73f18ffe7dbe783b4b0a70f209",
+    "reference.jsonl": "3ca1ec2c75febd9c0a389e24299040e144c53da6521ff17b4125082c3e879bb4",
+    "rejected.jsonl": "050b88c7aa71173fbcfd06926d6342744b842e77ac686e1598ae8aa198f3032a",
+    "summary.json": "e144477bc9a958f7569dbb9b4b00f0362d1c21aa7d2214569b38bef6f974f565",
+    "test.jsonl": "52ae947ec0f7dfbb57735b69fadae854c6ee3f546ce07cefd8e7456c1f27818a",
+    "train.jsonl": "1b8f35380429aa2a5d8d4e8131b5d7489f1bd42271ba3f3c107ddfb4a0267a80",
+    "validation.jsonl": "97ff4018d9557c580804187836abe5e7c42f2e13361cfa67b5eaf1f899c54613"
+  },
+  "purpose": "Byte integrity and reproducible grading"
+}

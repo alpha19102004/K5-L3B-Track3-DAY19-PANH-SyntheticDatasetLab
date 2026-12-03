@@ -1,0 +1,12 @@
+{"optimal_cost": 10, "raw_response": "{\"actions\":\"LLLLDDRR\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-001"}
+{"optimal_cost": 8, "raw_response": "{\"actions\":\"URURRD\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-002"}
+{"optimal_cost": 9, "raw_response": "{\"actions\":\"RUURRRR\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-003"}
+{"optimal_cost": 11, "raw_response": "{\"actions\":\"DRDRRDUUL\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-004"}
+{"optimal_cost": 6, "raw_response": "{\"actions\":\"ULURRR\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-005"}
+{"optimal_cost": 9, "raw_response": "{\"actions\":\"ULULLLDDD\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-006"}
+{"optimal_cost": 9, "raw_response": "{\"actions\":\"LUULRRD\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-007"}
+{"optimal_cost": 14, "raw_response": "{\"actions\":\"DDDLLRRUUUUR\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-008"}
+{"optimal_cost": 11, "raw_response": "{\"actions\":\"LLLDRRDDD\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-009"}
+{"optimal_cost": 10, "raw_response": "{\"actions\":\"URRRRULL\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-010"}
+{"optimal_cost": 9, "raw_response": "{\"actions\":\"LLLDDDRDR\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-011"}
+{"optimal_cost": 10, "raw_response": "{\"actions\":\"ULLLULLRRR\"}", "source": "dijkstra_reference_not_model", "task_id": "delivery-012"}

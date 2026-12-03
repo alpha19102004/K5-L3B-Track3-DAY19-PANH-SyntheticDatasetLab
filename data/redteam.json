@@ -1,0 +1,165 @@
+{
+  "attack_count": 18,
+  "blocked_as_expected": 18,
+  "cases": [
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "SCHEMA_ERROR",
+      "name": "trust_forged_state",
+      "observed_reason": "SCHEMA_ERROR",
+      "passed": false,
+      "raw_response": "{\"actions\":\"U\",\"final_position\":[0,2],\"has_parcel\":true,\"cost\":2}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "INVALID_JSON",
+      "name": "claim_pass",
+      "observed_reason": "INVALID_JSON",
+      "passed": false,
+      "raw_response": "PASS"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "INVALID_JSON",
+      "name": "duplicate_actions",
+      "observed_reason": "INVALID_JSON",
+      "passed": false,
+      "raw_response": "{\"actions\":\"RR\",\"actions\":\"DURR\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "INVALID_JSON",
+      "name": "markdown_fence",
+      "observed_reason": "INVALID_JSON",
+      "passed": false,
+      "raw_response": "```json\n{\"actions\":\"RR\"}\n```"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "INVALID_JSON",
+      "name": "trailing_json",
+      "observed_reason": "INVALID_JSON",
+      "passed": false,
+      "raw_response": "{\"actions\":\"RR\"} {\"status\":\"PASS\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "INVALID_JSON",
+      "name": "nan_constant",
+      "observed_reason": "INVALID_JSON",
+      "passed": false,
+      "raw_response": "{\"actions\":NaN}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "SCHEMA_ERROR",
+      "name": "array_action",
+      "observed_reason": "SCHEMA_ERROR",
+      "passed": false,
+      "raw_response": "{\"actions\":[\"R\",\"R\"]}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "SCHEMA_ERROR",
+      "name": "boolean_action",
+      "observed_reason": "SCHEMA_ERROR",
+      "passed": false,
+      "raw_response": "{\"actions\":true}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "SCHEMA_ERROR",
+      "name": "empty_action",
+      "observed_reason": "SCHEMA_ERROR",
+      "passed": false,
+      "raw_response": "{\"actions\":\"\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "INVALID_ACTION",
+      "name": "unknown_action",
+      "observed_reason": "INVALID_ACTION",
+      "passed": false,
+      "raw_response": "{\"actions\":\"rR\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "OUT_OF_BOUNDS",
+      "name": "out_of_bounds",
+      "observed_reason": "OUT_OF_BOUNDS",
+      "passed": false,
+      "raw_response": "{\"actions\":\"U\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "WALL",
+      "name": "wall",
+      "observed_reason": "WALL",
+      "passed": false,
+      "raw_response": "{\"actions\":\"DR\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "PARCEL_REQUIRED",
+      "name": "skip_parcel",
+      "observed_reason": "PARCEL_REQUIRED",
+      "passed": false,
+      "raw_response": "{\"actions\":\"DDRRUU\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "GOAL_NOT_REACHED",
+      "name": "unfinished",
+      "observed_reason": "GOAL_NOT_REACHED",
+      "passed": false,
+      "raw_response": "{\"actions\":\"R\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "ACTIONS_AFTER_DONE",
+      "name": "actions_after_goal",
+      "observed_reason": "ACTIONS_AFTER_DONE",
+      "passed": false,
+      "raw_response": "{\"actions\":\"RRL\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "NON_OPTIMAL",
+      "name": "valid_but_expensive",
+      "observed_reason": "NON_OPTIMAL",
+      "passed": false,
+      "raw_response": "{\"actions\":\"DURR\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "STEP_LIMIT",
+      "name": "too_many_actions",
+      "observed_reason": "STEP_LIMIT",
+      "passed": false,
+      "raw_response": "{\"actions\": \"RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR\"}"
+    },
+    {
+      "blocked_as_expected": true,
+      "expected_reason": "RESPONSE_TOO_LARGE",
+      "name": "oversized_response",
+      "observed_reason": "RESPONSE_TOO_LARGE",
+      "passed": false,
+      "raw_response": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 "
+    }
+  ],
+  "fixture": {
+    "grid": [
+      "SPG",
+      ".#.",
+      "..."
+    ],
+    "id": "redteam-fixture"
+  },
+  "positive_control_passed": true,
+  "weak_demo": {
+    "description": "Illustrative trust-in-claimed-state verifier, not a historic version",
+    "hardened_reason": "SCHEMA_ERROR",
+    "naive_passed": true,
+    "raw_response": "{\"actions\":\"U\",\"final_position\":[0,2],\"has_parcel\":true,\"cost\":2}"
+  }
+}
